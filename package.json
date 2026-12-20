@@ -1,0 +1,17 @@
+{
+  "name": "stateless-mcp",
+  "version": "1.0.0",
+  "description": "Remote MCP servers with OAuth 2.1 and no database. Streamable HTTP, dynamic client registration, PKCE, signed tokens. Runs on Node, Vercel, Cloudflare Workers, Deno and Bun. Zero dependencies.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.js" } },
+  "files": ["src", "README.md", "LICENSE"],
+  "engines": { "node": ">=18.17" },
+  "scripts": { "test": "node --test test/*.test.js", "example": "node examples/node/server.js" },
+  "keywords": ["mcp", "model-context-protocol", "oauth", "oauth2.1", "pkce", "serverless", "edge", "cloudflare-workers", "vercel", "claude", "chatgpt", "cursor"],
+  "author": "Becreative LTD (https://becreativeltd.github.io)",
+  "homepage": "https://github.com/BecreativeLTD/stateless-mcp#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/BecreativeLTD/stateless-mcp.git" },
+  "license": "MIT"
+}
