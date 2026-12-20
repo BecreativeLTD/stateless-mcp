@@ -11,7 +11,7 @@
 // its own data and expiry. Nothing is written anywhere: any instance holding the secret can verify any token.
 // You only write the sign-in page: show it, identify the person your own way, then call approve().
 
-import { seal, unseal, sha256b64url, b64url } from './crypto.js';
+import { seal, unseal, sha256b64url, b64url, webcrypto } from './crypto.js';
 import { CORS } from './server.js';
 
 const json = (o, status = 200, headers = {}) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', Pragma: 'no-cache', ...CORS, ...headers } });
@@ -30,7 +30,7 @@ export function safeRedirect(uri) {
   }
 }
 
-const randomId = () => b64url(crypto.getRandomValues(new Uint8Array(12)));
+const randomId = () => b64url(webcrypto.getRandomValues(new Uint8Array(12)));
 const fingerprint = async (clientId) => (await sha256b64url(clientId)).slice(0, 22);
 
 /**

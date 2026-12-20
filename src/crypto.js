@@ -1,5 +1,8 @@
 // Web Crypto only, so the same code runs on Node 18+, Deno, Bun, Cloudflare Workers and Vercel Edge.
 
+// Node 18 only exposes Web Crypto through node:crypto; every other runtime has it as a global.
+export const webcrypto = globalThis.crypto?.subtle ? globalThis.crypto : (await import('node:crypto')).webcrypto;
+
 const enc = new TextEncoder();
 const dec = new TextDecoder();
 
@@ -21,13 +24,13 @@ export const b64ToJson = (s) => JSON.parse(dec.decode(fromB64url(s)));
 const keys = new Map();
 async function hmacKey(secret) {
   if (!keys.has(secret)) {
-    keys.set(secret, crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']));
+    keys.set(secret, webcrypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']));
   }
   return keys.get(secret);
 }
 
 export async function hmac(secret, data) {
-  const sig = await crypto.subtle.sign('HMAC', await hmacKey(secret), enc.encode(data));
+  const sig = await webcrypto.subtle.sign('HMAC', await hmacKey(secret), enc.encode(data));
   return b64url(new Uint8Array(sig));
 }
 
@@ -40,7 +43,7 @@ export function safeEqual(a, b) {
 }
 
 export async function sha256b64url(text) {
-  return b64url(new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(text))));
+  return b64url(new Uint8Array(await webcrypto.subtle.digest('SHA-256', enc.encode(text))));
 }
 
 /**
